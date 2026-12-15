@@ -1,0 +1,21 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.2.2                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+angle   45; // Wind angle in degrees
+fx      #calc "cos(degToRad($angle))";
+fy      #calc "sin(degToRad($angle))";
+
+
+Uref                 10.0;
+Zref                 10.0;
+zDir                 (0 0 1);
+flowDir              ($fx $fy 0);
+z0                   uniform 0.03;
+zGround              uniform 0.0;
+value                $internalField;
+
+// ************************************************************************* //
