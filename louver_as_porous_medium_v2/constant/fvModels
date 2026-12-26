@@ -1,0 +1,45 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      fvModels;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+porosity
+{
+    type            porosityForce;
+
+    porosityForceCoeffs
+    {
+        cellZone        porousBlockage;
+
+        type            DarcyForchheimer;
+
+        // D 100;  // Very little blockage
+        // D 200;  // Some blockage but steady flow
+        // D 500;  // Slight waviness in the far wake
+        // D 1000; // Fully shedding behavior
+		//D 1.7e4; // viscous 
+		//D2 1.7e7; 
+		//for turbulent flow, use inertial term f
+		D 0.0;
+		D2 0.0;
+
+        d   ($D $D2 $D);
+        f   (0.1804 180.4 0.1804);
+
+        coordinateSystem porousBlockage;
+    }
+}
+
+
+// ************************************************************************* //
